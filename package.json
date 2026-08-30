@@ -1,0 +1,29 @@
+{
+  "name": "movies",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pick three movies, get a 30 second AI mashup generated faster than it plays",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.17.0",
+    "@types/express": "4.17.21",
+    "@types/node": "20.17.10",
+    "eslint": "9.17.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "typescript-eslint": "8.18.2"
+  }
+}

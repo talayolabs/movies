@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MOVIES — pick three, get one</title>
+    <meta
+      name="description"
+      content="Pick three movies, an LLM fuses their plots, and a 30 second mashup is generated faster than it plays."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">MOVIES</span>
+        <span class="brand-sub">pick three · get one</span>
+      </div>
+      <div class="specs" id="specs"></div>
+    </header>
+
+    <main>
+      <section id="picker" class="picker">
+        <div class="picker-head">
+          <h1>Choose three films.</h1>
+          <p>
+            Their plots get fused into one original scene, then rendered as a
+            <strong id="lengthCopy">30 second</strong> mashup — generated faster than it takes to watch.
+          </p>
+        </div>
+        <div class="grid" id="grid" aria-label="Movie catalogue"></div>
+      </section>
+
+      <section id="screening" class="screening" hidden>
+        <div class="stage">
+          <div class="player" id="player">
+            <video id="videoA" class="reel" playsinline preload="auto"></video>
+            <video id="videoB" class="reel" playsinline preload="auto" hidden></video>
+            <div class="overlay" id="overlay">
+              <div class="spinner"></div>
+              <p id="overlayText">Writing the scene…</p>
+            </div>
+            <div class="slate" id="slate"></div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+        <aside class="script">
+          <p class="kicker" id="sources"></p>
+          <h2 id="mashTitle">Untitled Mashup</h2>
+          <p class="logline" id="logline"></p>
+          <ol class="beats" id="beats"></ol>
+          <p class="style-bible" id="styleBible"></p>
+          <button class="ghost" id="restart" type="button">Start over</button>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span id="status">Ready.</span>
+      <button class="cta" id="generate" type="button" disabled>
+        <span id="generateLabel">Select 3 films</span>
+      </button>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
